@@ -1,0 +1,29 @@
+{
+  "marketId": 45304788791750,
+  "marketPda": "9MYoa1AxaJizhfPxdt8AMyZ6MY4BDdRSSTmh8kBKrBUB",
+  "createSig": "5L7EfgNnZx2Pce5oCKYjDz2M8CH1M4pskvhYCUnsQTjXnDvH1jDh3zzyPuYcVkjegozQqwaVxae51J28D5BUE1Tf",
+  "swapSig": "4fWVn17cv98YT3mL8SBM5HWdN12rUysQwoxPmbekVbXBeyVsaFnEgAfRLrDE5aD9bhSWf37MfSHyhjsGgR7MQjv4",
+  "name": "Will BTC rise in the next hour?",
+  "durationSecs": 3600,
+  "initialPriceBps": 5000,
+  "depositUsdc": 50,
+  "yesBoughtUsdc": 5,
+  "createdAt": "2026-11-30T05:52:35.307Z",
+  "resolve": {
+    "side": "no",
+    "resolveSig": "5DLZwnfKuKqPBvg4KphumLazCNwUw9i4FzfU73KcCaPeo2j4hxMmRnRAQ1cEzEnnxZKsDyeKLZdgg43bmmiRH7RZ",
+    "redeemSig": null,
+    "claimSig": null,
+    "balances": {
+      "solBefore": 9.73666396,
+      "solAfter": 9.73665896,
+      "musdcBefore": 765.324156,
+      "musdcAfter": 765.324156,
+      "yesBefore": 9.51194,
+      "yesAfter": 9.51194,
+      "noBefore": 0,
+      "noAfter": 0
+    },
+    "resolvedAt": "2026-12-01T00:45:15.180Z"
+  }
+}

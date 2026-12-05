@@ -1,0 +1,113 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #facc15;
+  --accent-text: #1e293b;
+  --yes: #22c55e;
+  --no: #ef4444;
+  --border: #475569;
+  --danger: #f87171;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: #7dd3fc; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 0.55rem 0.9rem;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+button.yes { background: var(--yes); border-color: var(--yes); color: #052e16; font-weight: 700; }
+button.no { background: var(--no); border-color: var(--no); color: #fff; font-weight: 700; }
+button.ghost { background: transparent; }
+
+input, select {
+  font: inherit;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0f172a;
+  color: var(--text);
+}
+
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+.app { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+header h1 { margin: 0.25rem 0 0; font-size: 1.6rem; }
+header .tagline { color: var(--muted); margin: 0.25rem 0 1rem; }
+.badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  background: var(--accent); color: var(--accent-text);
+  padding: 0.15rem 0.5rem; border-radius: 999px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.small { font-size: 0.8rem; }
+.error { color: var(--danger); }
+.success { color: #4ade80; }
+.warning {
+  background: #451a03; border: 1px solid #92400e; color: #fde68a;
+  border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; font-size: 0.9rem;
+}
+.notice {
+  background: #172554; border: 1px solid #1d4ed8; color: #bfdbfe;
+  border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; font-size: 0.9rem;
+}
+
+.walletbar .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.walletbar .balances { font-size: 1.05rem; font-weight: 700; }
+.walletbar .addr { font-family: monospace; font-size: 0.85rem; color: var(--muted); }
+
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.tabs button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+
+.pricebar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; margin: 0.5rem 0; background: var(--no); }
+.pricebar .yesfill { background: var(--yes); }
+.market-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: start; }
+.market-head .pct { font-size: 1.4rem; font-weight: 800; white-space: nowrap; }
+.market-meta { color: var(--muted); font-size: 0.85rem; margin: 0.25rem 0 0.5rem; }
+.trade-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.trade-row input { width: 7rem; }
+.trade-row select { width: auto; }
+.quote {
+  background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.6rem 0.8rem; margin-top: 0.5rem; font-size: 0.9rem;
+}
+.position { font-size: 0.9rem; margin-top: 0.5rem; }
+.position b { font-weight: 700; }
+
+.form-grid { display: grid; gap: 0.75rem; }
+.preset-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.preset-row button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+
+footer { color: var(--muted); font-size: 0.8rem; margin-top: 2rem; }
+footer p { margin: 0.3rem 0; }

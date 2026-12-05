@@ -1,0 +1,32 @@
+{
+  "marketId": 204573343440391,
+  "marketPda": "BthHMcRu3YJ25CMFivoGjmjugnkeGtQnUxfXN7z28QW6",
+  "createSig": "5PdixdEYhHudGFRA3eB6M3fLvfRv6sQa1LALBZYz2RpZuQkjQujAzfwuMX46eAFUeCxqgMJomu8CMV7RhjTrVCrw",
+  "swapSig": "5Uo7CCFushpYPkc1QNecJoh7kfuXgYtDxDdDYXHju755wA4cFfpgwAWwAyJ7GRemRxNKNNTcqBLMJKWh6997nGv5",
+  "name": "Will BTC rise in the next hour?",
+  "durationSecs": 3600,
+  "initialPriceBps": 5000,
+  "depositUsdc": 50,
+  "yesBoughtUsdc": 5,
+  "createdAt": "2026-12-02T12:51:41.153Z",
+  "symbol": "BTCUSDT",
+  "referencePrice": {
+    "binanceSpotUsdt": 60048.15,
+    "coingeckoUsd": 59977,
+    "fetchedAtUtc": "2026-12-02T12:51:27Z",
+    "fetchedAtWib": "2026-12-02 19:51:27 WIB",
+    "sources": [
+      "data-api.binance.vision ticker BTCUSDT",
+      "CoinGecko simple price bitcoin"
+    ]
+  },
+  "endTs": 1796219492,
+  "endUtc": "2026-12-02T13:51:32Z",
+  "endWib": "2026-12-02 20:51:32 WIB",
+  "resolutionRule": "YES jika harga BTC/USDT (Binance spot) pada endTs LEBIH TINGGI dari harga referensi $60.048,15; NO jika lebih rendah/sama. Cek via Binance klines 1 jam + CoinGecko (lihat RESOLVER.md §2).",
+  "verified": {
+    "winningSide": 0,
+    "pdaExists": true,
+    "verifiedAtUtc": "2026-12-02T12:52:08.346Z"
+  }
+}

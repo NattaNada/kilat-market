@@ -1,0 +1,32 @@
+{
+  "marketId": 103660959909668,
+  "marketPda": "FSndMnFcx3P8idtk72ZRjLWdPVPmERPqsngF5hsjUfbd",
+  "createSig": "2jKYhmmygT3XXiJQi7hT7d6EKjk3RE2RU7aT8dYwSCxayBFi8oJtZAP8JUuNao3GDswaBjiJw1ESRv4daNvjt8B",
+  "swapSig": "3dwXr92ernLAo56txw23ATkX2zpzDE54uJcCTeZWSKWRWcdzSj5KJq2jh29c91BcW6PZ2DR8A2d7qDFTTvAG6fEZ",
+  "name": "Will SOL rise in the next hour?",
+  "durationSecs": 3600,
+  "initialPriceBps": 5000,
+  "depositUsdc": 50,
+  "yesBoughtUsdc": 5,
+  "createdAt": "2026-12-02T12:51:55.606Z",
+  "symbol": "SOLUSDT",
+  "referencePrice": {
+    "binanceSpotUsdt": 72.43,
+    "coingeckoUsd": 72.37,
+    "fetchedAtUtc": "2026-12-02T12:51:27Z",
+    "fetchedAtWib": "2026-12-02 19:51:27 WIB",
+    "sources": [
+      "data-api.binance.vision ticker SOLUSDT",
+      "CoinGecko simple price solana"
+    ]
+  },
+  "endTs": 1796219506,
+  "endUtc": "2026-12-02T13:51:46Z",
+  "endWib": "2026-12-02 20:51:46 WIB",
+  "resolutionRule": "YES jika harga SOL/USDT (Binance spot) pada endTs LEBIH TINGGI dari harga referensi $72,43; NO jika lebih rendah/sama. Cek via Binance klines 1 jam + CoinGecko (lihat RESOLVER.md §2).",
+  "verified": {
+    "winningSide": 0,
+    "pdaExists": true,
+    "verifiedAtUtc": "2026-12-02T12:52:08.347Z"
+  }
+}

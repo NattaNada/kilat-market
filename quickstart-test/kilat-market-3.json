@@ -1,0 +1,32 @@
+{
+  "marketId": 116879992506907,
+  "marketPda": "8Hm3x6zYmrPCy68pcmNGFjYT4TdtgNrnK7XcA7NKR7JP",
+  "createSig": "2HMgiAdPzorsDhSt8tsJzBEnTsSouSLomQCUB3uJFsUNcGUQ5ftZaV3xBFXSCPefu8A1q6m15KFx6iH3uZzDdvW4",
+  "swapSig": "2fjp2bYv7om3JxWsfehuEoRrcMGbNiRoQkgwcNaNfvuR9vMDqXH3MaaurMoBr8W7PLRXq86z3H7nDqJRAArfQ8Co",
+  "name": "Will BTC close above $61,000 tomorrow?",
+  "endTs": 1796083200,
+  "endTsIso": "2026-12-01T00:00:00.000Z",
+  "durationSecs": 64741,
+  "initialPriceBps": 5000,
+  "depositUsdc": 50,
+  "yesBoughtUsdc": 5,
+  "yesBought": "9.512121",
+  "createdAt": "2026-11-30T06:00:59.587Z",
+  "resolve": {
+    "side": "no",
+    "resolveSig": "2BGNvTkojym1ENvdBNoEzSZePMwvBbEZiG1SNMKSEwEAeecs8txyUP8ZHVyqYmbV2SxnoCeJ64oPmPoduD7nv4HY",
+    "redeemSig": null,
+    "claimSig": null,
+    "balances": {
+      "solBefore": 9.73962584,
+      "solAfter": 9.73962084,
+      "musdcBefore": 774.836172,
+      "musdcAfter": 774.836172,
+      "yesBefore": 9.512121,
+      "yesAfter": 9.512121,
+      "noBefore": 0,
+      "noAfter": 0
+    },
+    "resolvedAt": "2026-12-01T00:45:44.454Z"
+  }
+}

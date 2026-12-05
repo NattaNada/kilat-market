@@ -1,0 +1,18 @@
+# Secrets — never commit
+quickstart-test/devnet-wallet.json
+**/devnet-wallet.json
+.env*
+*.pem
+*.key
+*.secret
+**/*.secret
+
+# Dependencies & build output
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+
+# Logs & OS
+*.log
+.DS_Store

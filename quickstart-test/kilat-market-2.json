@@ -1,0 +1,32 @@
+{
+  "marketId": 66596283566285,
+  "marketPda": "BoMP1e7UsFrrVfqnZjU9Ys8VbuzvGm9DPoNU4U3ZMNTi",
+  "createSig": "2YfpaTqECwBZLfKXgD3WztwPeabNePCtmP49xk7rNBEZXZKy16aLDCtA9nGJcfS2tBsrxQufY9ugR81MCYrCR4R",
+  "swapSig": "thAzcVjsS8NZV5PASfkTk9SEebw5axwuRMbCE4bPzEiMcJ6QMZvBoKYqeAbxmnCvX9u7VP1rZcPP2n2E1ZrpjUX",
+  "name": "Will SOL rise in the next hour?",
+  "endTs": 1796022042,
+  "endTsIso": "2026-11-30T07:00:42.000Z",
+  "durationSecs": 3591,
+  "initialPriceBps": 5000,
+  "depositUsdc": 50,
+  "yesBoughtUsdc": 5,
+  "yesBought": "9.512016",
+  "createdAt": "2026-11-30T06:00:51.251Z",
+  "resolve": {
+    "side": "yes",
+    "resolveSig": "66fmv5moUUUZQzAnubKZ2ivbCC5By13ftkTGJXMNyT9b5tzyt7wvF6tzxjNjeR3RmDm8XXAVwcL9bEEhLR5KWppV",
+    "redeemSig": null,
+    "claimSig": "37kLpyzBpjwuiHo4kpSCw1LQToZ1fWMjtFUCrQzZZawdmHob9EnxoZNnHfE9x9MXhvhTXYPjmceHCoRoJtPb6WER",
+    "balances": {
+      "solBefore": 9.73665896,
+      "solAfter": 9.73962584,
+      "musdcBefore": 765.324156,
+      "musdcAfter": 774.836172,
+      "yesBefore": 9.512016,
+      "yesAfter": 0,
+      "noBefore": 0,
+      "noAfter": 0
+    },
+    "resolvedAt": "2026-12-01T00:45:32.522Z"
+  }
+}
