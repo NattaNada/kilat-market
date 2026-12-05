@@ -1,0 +1,45 @@
+{
+  "ranAt": "2026-12-05T14:56:29.334Z",
+  "legs": [
+    {
+      "leg": "Inter win",
+      "marketPda": "7cYpRyoLo4qXM7NEgaLtaz5tGdpki7h4MWysa2tByDzJ",
+      "winningSide": 1,
+      "yesBefore": 20,
+      "noBefore": 19.999999,
+      "musdcBefore": 674.448188,
+      "redeemSig": "2xJwnALfSNnnidY32rbcfPYFabT3Pz2CuL57ctojmQ1SPsLDo6LtdTVDLFMZdQSiJMaqFZbf6Ux9E3aiv6HWi7hd",
+      "claimSig": "45RA9Z8Xq2Vq9iic1vpG7e4yiiwrbb1MQbE7sEngBzZKAerxzwqeUSfE3n8icZce5XZzeFaZekc6p3sA2ARcwBrh",
+      "yesAfter": 0,
+      "noAfter": 0,
+      "musdcAfter": 694.448188,
+      "musdcDelta": 20
+    },
+    {
+      "leg": "Draw",
+      "marketPda": "84UmL3kAe9rtmpMGXW8t8VCVAfUdmddHfJekVWCeNG1z",
+      "winningSide": 2,
+      "yesBefore": 20,
+      "noBefore": 19.999999,
+      "musdcBefore": 694.448188,
+      "redeemSig": "2RGq1vsQGpRRKLEqZn39XkkWUM3Nfy7JjJW2T8nVKErfekrgQvjAqeJiFp4n2VtsdSyqLSJCNFYeUpvQUWzYoTJB",
+      "yesAfter": 0.000001,
+      "noAfter": 0,
+      "musdcAfter": 714.448187,
+      "musdcDelta": 19.999999000000003
+    },
+    {
+      "leg": "Genoa win",
+      "marketPda": "HgRzKwNhMYQsBAvL2ioQ1MQrBUGWuZ6K8SVSJEsaL2Ft",
+      "winningSide": 2,
+      "yesBefore": 20,
+      "noBefore": 19.999999,
+      "musdcBefore": 714.448187,
+      "redeemSig": "34oFqvxW51nDuX3W8tzU22yp91Lq2JiK3e6dn64TmW6giChGWmJUTysq8Vdv4bdKiDvL1oFgZB65HeoEHGyMd17D",
+      "yesAfter": 0.000001,
+      "noAfter": 0,
+      "musdcAfter": 734.448186,
+      "musdcDelta": 19.999999000000003
+    }
+  ]
+}

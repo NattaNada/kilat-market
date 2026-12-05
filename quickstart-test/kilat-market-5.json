@@ -28,5 +28,22 @@
     "winningSide": 0,
     "pdaExists": true,
     "verifiedAtUtc": "2026-12-02T12:52:08.347Z"
+  },
+  "resolve": {
+    "side": "yes",
+    "resolveSig": "7UXKQvEsRLf94H97zWsUD45aFy5sDwJJQA7V2r5DANDzAFCDw1EaWRE6eaUZm24TspbEr7uASeeQq3neTfP58BB",
+    "redeemSig": null,
+    "claimSig": "2rToDfLgoiSGY2xBsPJqyCvNdFAX3Ap2GtC3uXh9p65i3RoNvpwDQXDgX1qps7S1XmSZSJmB46PaACrmLCAA4r6Z",
+    "balances": {
+      "solBefore": 9.68097889,
+      "solAfter": 9.68247784,
+      "musdcBefore": 664.936172,
+      "musdcAfter": 674.448188,
+      "yesBefore": 9.512016,
+      "yesAfter": 0,
+      "noBefore": 0,
+      "noAfter": 0
+    },
+    "resolvedAt": "2026-12-05T14:54:29.366Z"
   }
 }

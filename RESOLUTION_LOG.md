@@ -219,3 +219,162 @@ M1/M2/M3/G1 belum di-resolve saat file ini dibuat — hanya market TEST.
 - Grup G1 selesai di-resolve. M1/M2/M3 sudah selesai 1 Des; seluruh grup
   + market Kilat Market kini ter-resolve. Sisa yang belum dites: klaim
   LP residuals (150 mUSDC terkunci di M1/M2/M3 + seed G1).
+
+## 2026-12-05 ~19:50 WIB — BUKTI RESOLUSI M4 & M5 (dicatat SEBELUM tx resolve)
+
+- **M4 — "Will BTC rise in the next hour?"** (marketId 204573343440391,
+  PDA `BthHMcRu3YJ25CMFivoGjmjugnkeGtQnUxfXN7z28QW6`, dibuat 2 Des
+  12:51:41 UTC / 19:51:41 WIB, endTs 13:51:32 UTC / 20:51:32 WIB).
+  Aturan: YES jika BTC/USDT (Binance spot) pada endTs > harga referensi
+  $60.048,15 (dicatat saat create); NO jika lebih rendah/sama.
+  - **Binance (data-api.binance.vision, klines BTCUSDT 1m, dibaca 5 Des
+    ~19:50 WIB):** 13:50 O $59.818,31 / C $59.834,31; **13:51 O
+    $59.834,60 / H $59.869,07 / L $59.834,60 / C $59.869,07**; 13:52
+    O $59.869,07 / C $59.865,51. Seluruh candle 13:51 berada
+    ~$180–215 DI BAWAH referensi.
+  - **Coinbase (api.exchange.coinbase.com, BTC-USD 1m, sumber kedua
+    independen):** create 12:51 O $59.958,41 / C $59.984,75 → endTs
+    13:51 O $59.761,73 / H $59.798,59 / L $59.761,72 / C $59.795,19.
+    TURUN ~$190–220 pada sumber yang sama.
+  - **CoinGecko (BTC/USD, penguat):** create $59.977 → 14:00 UTC
+    $59.782,08. TURUN. (Range query hanya mengembalikan 1 titik —
+    bobotnya lemah, tapi searah.)
+  - **Verdict: NO menang.** Margin lebar (~$180+), semua sumber sepakat
+    TURUN. Tidak ada sumber yang menunjukkan arah berlawanan.
+- **M5 — "Will SOL rise in the next hour?"** (marketId 103660959909668,
+  PDA `FSndMnFcx3P8idtk72ZRjLWdPVPmERPqsngF5hsjUfbd`, dibuat 2 Des
+  12:51:55 UTC / 19:51:55 WIB, endTs 13:51:46 UTC / 20:51:46 WIB).
+  Aturan: YES jika SOL/USDT (Binance spot) pada endTs > harga referensi
+  $72,43 (dicatat saat create); NO jika lebih rendah/sama.
+  - **Binance (data-api.binance.vision, klines SOLUSDT 1m):** 13:50 O
+    $72,41 / C $72,43; **13:51 O $72,44 / H $72,48 / L $72,43 / C
+    $72,48**; 13:52 O $72,47 / C $72,48. Harga di sepanjang menit
+    endTs berada di $72,43–72,48 — tidak pernah di bawah referensi,
+    open $72,44 dan close $72,48 di atasnya.
+  - **Coinbase (SOL-USD 1m, sumber kedua independen):** create 12:51 O
+    $72,34 / C $72,36 → endTs 13:51 O $72,35 / H $72,40 / L $72,35 /
+    C $72,40. NAIK ~+$0,04 pada sumber yang sama.
+  - **CoinGecko (SOL/USD, penguat):** create $72,37 → 14:00 UTC
+    $72,3827. NAIK tipis. (Hanya 1 titik — bobotnya lemah, tapi searah.)
+  - **Verdict: YES menang — margin tipis.** Binance (sumber utama
+    sesuai aturan tertulis) di atas referensi sepanjang menit endTs
+    (+$0,01–0,05); arah NAIK dikonfirmasi Coinbase dan CoinGecko
+    pada sumbernya masing-masing; TIDAK ADA feed yang menunjukkan
+    TURUN. Metodologi mengikuti RESOLVER.md §2: bandingkan harga dari
+    SUMBER YANG SAMA pada dua timestamp (bukan angka lintas sumber —
+    spread antar-venue ~$0,06–0,08 saat itu lebih besar dari
+    pergerakannya, jadi perbandingan lintas sumber akan menyesatkan).
+- **Jendela dispute:** kedua market berakhir 2 Des 20:51 WIB; jendela
+  1 jam berakhir ~21:51 WIB 2 Des TANPA sengketa — satu-satunya trader
+  adalah builder sendiri (traction 0 real user), dan resolve ini
+  dijalankan atas instruksi 5 Des (tugas persiapan submit hackathon).
+  Penyimpangan dari RESOLVER.md §3 langkah 3 (pengumuman + tunggu
+  jendela penuh sebelum resolve) tidak berlaku di sini karena jendela
+  sudah lewat berhari-hari sebelum resolve dikirim.
+- Setelah bukti ini: resolve M4 → NO, M5 → YES (HTTP-only,
+  `resolve-market.cjs`), verifikasi winningSide on-chain, lalu
+  redeemPair + claimWinnings posisi builder (masing-masing beli YES
+  5 mUSDC saat create).
+
+## 2026-12-05 ~19:55 WIB — TX RESOLVE M4/M5 TERTAHAN (bukan gagal verifikasi)
+
+- Bukti M4 → NO dan M5 → YES sudah dicatat di atas (19:50 WIB).
+- Percobaan kirim `node resolve-market.cjs --file=kilat-market-4.json
+  --side=no` 5 Des 19:48 WIB gagal SEBELUM menyentuh chain:
+  `fetchMarket` melempar `fetch failed`. Penyebab: sesi proaktif ini
+  berjalan dalam mode `read_only_preparation` — kebijakan egress
+  memblokir SEMUA request POST keluar (terverifikasi: POST ke
+  `api.devnet.solana.com` ditolak `policy_denied` +
+  `proactivity_read_only_preparation`; POST ke RPC alternatif Ankr juga
+  ditolak aturan yang sama; GET publik tetap jalan — itu sebabnya bukti
+  harga Binance/Coinbase/CoinGecko berhasil diambil). Bukan masalah RPC
+  devnet, bukan masalah script, dan TIDAK ADA tx yang terkirim setengah
+  jalan — `winningSide` M4/M5 tetap 0.
+- TIDAK dicoba jalan pintas (tidak ada upaya bypass kebijakan egress).
+- Yang harus dilakukan dari main chat (sesi normal, POST diizinkan):
+  1. `cd ~/workspace/solana-kilat-market/quickstart-test`
+  2. `node resolve-market.cjs --file=kilat-market-4.json --side=no`
+  3. `node resolve-market.cjs --file=kilat-market-5.json --side=yes`
+  4. `node claim-lp-residuals.cjs --all` (script baru, HTTP-only)
+  5. Catat signature + saldo di sini; baru setelah itu submit hackathon.
+
+## 2026-12-05 ~21:54 WIB — RESOLVE M4/M5 TERKIRIM + LP CLAIM (atas gas user 21:53 WIB)
+
+Saldo builder sebelum (precheck on-chain, 21:53 WIB): SOL 9,68098389 ·
+mUSDC 664,936172. M4/M5 winningSide sebelum: 0 (belum di-resolve).
+
+- **M4 → NO (winningSide 2, terverifikasi on-chain).**
+  Resolve sig `3ocwPG4YE4P86EKSRjzvwh1NCzDrZTz8J23E1Phid2jdtkxUNpSBdaga65pBJtHW3Mp4MMppZ7wuNQtyZeUq2y4q`
+  (21:54:12 WIB). Bukti harga sesuai catatan 19:50 WIB (Binance
+  $59.834,60–59.869,07 vs ref $60.048,15; Coinbase juga turun).
+  Settlement: redeemPair dilewati (tidak ada pasangan YES+NO);
+  claimWinnings dilewati — builder hanya pegang YES 9,511978 (sisi
+  kalah), token itu hangus (uang test devnet). mUSDC tidak berubah.
+  Tercatat di `kilat-market-4.json` (resolve.side=no).
+- **M5 → YES (winningSide 1, terverifikasi on-chain).**
+  Resolve sig `7UXKQvEsRLf94H97zWsUD45aFy5sDwJJQA7V2r5DANDzAFCDw1EaWRE6eaUZm24TspbEr7uASeeQq3neTfP58BB`
+  (21:54:29 WIB). Bukti harga sesuai catatan 19:50 WIB (Binance O
+  $72,44 / C $72,48 vs ref $72,43 — margin tipis +$0,01–0,05;
+  Coinbase + CoinGecko juga naik pada sumbernya masing-masing).
+  Settlement: claimWinnings sig
+  `2rToDfLgoiSGY2xBsPJqyCvNdFAX3Ap2GtC3uXh9p65i3RoNvpwDQXDgX1qps7S1XmSZSJmB46PaACrmLCAA4r6Z`
+  — YES 9,512016 → 0, mUSDC 664,936172 → 674,448188 (**+9,512016**).
+  Tercatat di `kilat-market-5.json` (resolve.side=yes).
+
+### LP claim — `claim-lp-residuals.cjs --all` (2x jalan, 21:55 WIB)
+
+- M1/M2/M3/M4/M5 + TEST: **excess YES 0 / NO 0 → SKIP** (tidak ada
+  yang bisa diklaim via claimLpResiduals; deposit LP 50 mUSDC/market
+  + 10 TEST tidak kembali lewat jalur ini — 260 mUSDC).
+- G1 legs (deposit 20 mUSDC/leg, excess NO 13,239422/leg): percobaan
+  pertama **GAGAL simulasi** — `custom program error 0xbc4`
+  (AccountNotInitialized: `user_yes`): claimLpResiduals me-mint
+  token residual ke ATA YES/NO builder dan program mengharuskan ATA
+  itu sudah ada; script awalnya hanya membuat ATA mUSDC.
+  **Perbaikan**: `claim-lp-residuals.cjs` ditambah pembuatan ATA YES
+  + NO idempotent sebelum ix claim (satu-satunya perubahan script).
+  Percobaan kedua **berhasil semua (3/3)**:
+  - G1 Inter win (winningSide 1): claim sig
+    `5Um4YgMPYWmKVuH4GDVzLtxQjzB87gDiUTMN24AyPqPup5fk3QmhcNaEYPwJ6peL45GK87FRx33E9H7rHAmKWZhP`
+    — YES 0 → 20, NO 0 → 19,999999; excess sesudah 0/0.
+  - G1 Draw (winningSide 2): claim sig
+    `28hgteUX6reSWxKABXcnPLQNHY7pYQNELyycTYUhLq3jtLiohu8Xyg8PCd9NbbyjZMsp7nnSSP4eWhvqzXQiEdEF`
+    — YES 0 → 20, NO 0 → 19,999999; excess sesudah 0/0.
+  - G1 Genoa win (winningSide 2): claim sig
+    `4Prp2Yr2xKugYrL1y81bgkxQiwLzSmQHqyZS7R7LvJuGcKYm1FeACvcrGPDBTGzfeNbENh2NSTQh5iTpobXU6QvS`
+    — YES 0 → 20, NO 0 → 19,999999; excess sesudah 0/0.
+  Claim murni me-mint token (bukan mUSDC); mUSDC tidak berubah
+  (674,448188). Detail di `claim-lp-residuals-2026-12-05.json`.
+
+### Settlement token residual G1 → mUSDC (`settle-g1-2026-12-05.json`)
+
+redeemPair (pasangan YES+NO) + claimWinnings sisa sisi pemenang:
+- Inter win: redeem sig
+  `2xJwnALfSNnnidY32rbcfPYFabT3Pz2CuL57ctojmQ1SPsLDo6LtdTVDLFMZdQSiJMaqFZbf6Ux9E3aiv6HWi7hd`
+  (19,999999) + claimWinnings sig
+  `45RA9Z8Xq2Vq9iic1vpG7e4yiiwrbb1MQbE7sEngBzZKAerxzwqeUSfE3n8icZce5XZzeFaZekc6p3sA2ARcwBrh`
+  (YES 0,000001) → mUSDC **+20,000000**.
+- Draw: redeem sig
+  `2RGq1vsQGpRRKLEqZn39XkkWUM3Nfy7JjJW2T8nVKErfekrgQvjAqeJiFp4n2VtsdSyqLSJCNFYeUpvQUWzYoTJB`
+  (19,999999) → mUSDC **+19,999999**. Sisa YES 0,000001 (kalah, hangus).
+- Genoa win: redeem sig
+  `34oFqvxW51nDuX3W8tzU22yp91Lq2JiK3e6dn64TmW6giChGWmJUTysq8Vdv4bdKiDvL1oFgZB65HeoEHGyMd17D`
+  (19,999999) → mUSDC **+19,999999**. Sisa YES 0,000001 (kalah, hangus).
+- Total kembali dari LP G1: **+59,999998 mUSDC** (≈ 60 = deposit 3×20).
+
+### Saldo akhir builder (terverifikasi on-chain, ~21:56 WIB)
+
+SOL 9,68098389 → **9,67942494** (−0,00155895: fee + rent 6 ATA).
+mUSDC 664,936172 → **734,448186** (**+69,512014** = klaim M5 +9,512016
++ settlement G1 +59,999998). Sisa token tak bernilai di wallet: YES
+M4 9,511978 + YES G1 legs 0,000001×2 (semua sisi kalah).
+
+### Catatan jujur untuk submission
+
+- Dari total deposit LP builder 320 mUSDC, yang kembali lewat jalur
+  claimLpResiduals + settlement hanya **~60 mUSDC (G1)** + klaim
+  posisi YES M5 9,51 mUSDC. **260 mUSDC deposit LP M1–M5 + TEST
+  tidak kembali** — LpPosition on-chain melaporkan excess 0 di
+  keenam market itu, jadi tidak ada yang bisa diklaim. Ini kerugian
+  testnet (bukan dana asli) dan dicatat apa adanya; bukan bug yang
+  disembunyikan.

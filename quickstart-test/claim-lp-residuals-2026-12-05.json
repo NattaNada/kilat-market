@@ -1,0 +1,159 @@
+{
+  "ranAt": "2026-12-05T14:55:28.205Z",
+  "solBefore": 9.68247784,
+  "solAfter": 9.67793599,
+  "musdcBefore": 674.448188,
+  "musdcAfter": 674.448188,
+  "results": [
+    {
+      "label": "Will BTC rise in the next hour?",
+      "marketPda": "9MYoa1AxaJizhfPxdt8AMyZ6MY4BDdRSSTmh8kBKrBUB",
+      "depositUsdc": 50,
+      "winningSide": 2,
+      "lp": {
+        "shares": "14073748835532800000000",
+        "collateralDeposited": 50,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "Will SOL rise in the next hour?",
+      "marketPda": "BoMP1e7UsFrrVfqnZjU9Ys8VbuzvGm9DPoNU4U3ZMNTi",
+      "depositUsdc": 50,
+      "winningSide": 1,
+      "lp": {
+        "shares": "14073748835532800000000",
+        "collateralDeposited": 50,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "Will BTC close above $61,000 tomorrow?",
+      "marketPda": "8Hm3x6zYmrPCy68pcmNGFjYT4TdtgNrnK7XcA7NKR7JP",
+      "depositUsdc": 50,
+      "winningSide": 2,
+      "lp": {
+        "shares": "14073748835532800000000",
+        "collateralDeposited": 50,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "Will BTC rise in the next hour?",
+      "marketPda": "BthHMcRu3YJ25CMFivoGjmjugnkeGtQnUxfXN7z28QW6",
+      "depositUsdc": 50,
+      "winningSide": 2,
+      "lp": {
+        "shares": "14073748835532800000000",
+        "collateralDeposited": 50,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "Will SOL rise in the next hour?",
+      "marketPda": "FSndMnFcx3P8idtk72ZRjLWdPVPmERPqsngF5hsjUfbd",
+      "depositUsdc": 50,
+      "winningSide": 1,
+      "lp": {
+        "shares": "14073748835532800000000",
+        "collateralDeposited": 50,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "TEST — Kilat e2e 5 menit — YES wins?",
+      "marketPda": "Cf6y4qvyNNqpAjphFHt8Hks1pApobgQ8QH2MDnRZm7Hf",
+      "depositUsdc": 10,
+      "winningSide": 2,
+      "lp": {
+        "shares": "2814749767106560000000",
+        "collateralDeposited": 10,
+        "excessYes": 0,
+        "excessNo": 0
+      },
+      "status": "skip",
+      "reason": "excess 0 — tidak ada yang bisa diklaim"
+    },
+    {
+      "label": "G1 Inter win",
+      "marketPda": "7cYpRyoLo4qXM7NEgaLtaz5tGdpki7h4MWysa2tByDzJ",
+      "depositUsdc": 20,
+      "winningSide": 1,
+      "lp": {
+        "shares": "5629499534213120000000",
+        "collateralDeposited": 20,
+        "excessYes": 0,
+        "excessNo": 13.239422
+      },
+      "status": "claimed",
+      "claimSig": "5Um4YgMPYWmKVuH4GDVzLtxQjzB87gDiUTMN24AyPqPup5fk3QmhcNaEYPwJ6peL45GK87FRx33E9H7rHAmKWZhP",
+      "yesBefore": 0,
+      "yesAfter": 20,
+      "noBefore": 0,
+      "noAfter": 19.999999,
+      "excessAfter": {
+        "excessYes": 0,
+        "excessNo": 0
+      }
+    },
+    {
+      "label": "G1 Draw",
+      "marketPda": "84UmL3kAe9rtmpMGXW8t8VCVAfUdmddHfJekVWCeNG1z",
+      "depositUsdc": 20,
+      "winningSide": 2,
+      "lp": {
+        "shares": "5629499534213120000000",
+        "collateralDeposited": 20,
+        "excessYes": 0,
+        "excessNo": 13.239422
+      },
+      "status": "claimed",
+      "claimSig": "28hgteUX6reSWxKABXcnPLQNHY7pYQNELyycTYUhLq3jtLiohu8Xyg8PCd9NbbyjZMsp7nnSSP4eWhvqzXQiEdEF",
+      "yesBefore": 0,
+      "yesAfter": 20,
+      "noBefore": 0,
+      "noAfter": 19.999999,
+      "excessAfter": {
+        "excessYes": 0,
+        "excessNo": 0
+      }
+    },
+    {
+      "label": "G1 Genoa win",
+      "marketPda": "HgRzKwNhMYQsBAvL2ioQ1MQrBUGWuZ6K8SVSJEsaL2Ft",
+      "depositUsdc": 20,
+      "winningSide": 2,
+      "lp": {
+        "shares": "5629499534213120000000",
+        "collateralDeposited": 20,
+        "excessYes": 0,
+        "excessNo": 13.239422
+      },
+      "status": "claimed",
+      "claimSig": "4Prp2Yr2xKugYrL1y81bgkxQiwLzSmQHqyZS7R7LvJuGcKYm1FeACvcrGPDBTGzfeNbENh2NSTQh5iTpobXU6QvS",
+      "yesBefore": 0,
+      "yesAfter": 20,
+      "noBefore": 0,
+      "noAfter": 19.999999,
+      "excessAfter": {
+        "excessYes": 0,
+        "excessNo": 0
+      }
+    }
+  ]
+}
