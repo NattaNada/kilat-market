@@ -93,6 +93,39 @@ export type FundResult =
   | { funded: false; reason: string; retryAfterSecs?: number };
 
 /**
+ * HTTP-only confirmation polling. Devnet websockets are unreliable (the
+ * broken websocket is what left the burner stuck on "funding" even though
+ * the faucet funds had landed), so we never use `confirmTransaction` here —
+ * it waits on a websocket subscription. Instead we poll the HTTP
+ * `getSignatureStatuses` RPC until the signature is confirmed/finalized,
+ * errors on-chain, or the deadline passes.
+ */
+async function waitForSignatureHttp(
+  connection: Connection,
+  signature: string,
+  timeoutMs = 60_000,
+  intervalMs = 2_000,
+): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const { value } = await connection.getSignatureStatuses([signature]);
+      const status = value[0];
+      if (status) {
+        if (status.err) return false; // tx failed on-chain
+        if (status.confirmationStatus === "confirmed" || status.confirmationStatus === "finalized") {
+          return true;
+        }
+      }
+    } catch {
+      // Transient RPC error: keep polling until the deadline.
+    }
+    await new Promise((r) => setTimeout(r, intervalMs));
+  }
+  return false;
+}
+
+/**
  * Ask the faucet for mUSDC (+ devnet SOL for fees) as a "player" wallet.
  * Never throws: a refusal (e.g. 1 claim per wallet per hour) comes back as
  * `{ funded: false, reason }` so the UI can show it.
@@ -109,7 +142,18 @@ export async function fundBurner(connection: Connection, owner: PublicKey): Prom
       const retry = Number(res.headers.get("Retry-After")) || undefined;
       return { funded: false, reason: body.error ?? `faucet ${res.status}`, retryAfterSecs: retry };
     }
-    await connection.confirmTransaction(body.signature, "confirmed");
+    const confirmed = await waitForSignatureHttp(connection, body.signature);
+    if (!confirmed) {
+      // The wait failed (or the tx failed on-chain) — but the faucet tx may
+      // still have landed while we were waiting. Re-read balances before
+      // giving up, so the user is never stuck on "funding" when the money
+      // is already there.
+      const after = await getBalances(connection, owner);
+      if (after.usdc >= LOW.usdc) {
+        return { funded: true, signature: body.signature, usdc: after.usdc, sol: after.sol };
+      }
+      return { funded: false, reason: "faucet tx not confirmed in time" };
+    }
     return { funded: true, signature: body.signature, usdc: body.amount, sol: body.sol ?? 0 };
   } catch (e) {
     // fetch() only throws on network / CORS failures, with a cryptic message.
